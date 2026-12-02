@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lada Largus для семьи, дачи и бизнеса. Выберите версию и запишитесь на тест-драйв.">
+  <meta name="theme-color" content="#292b2f">
+  <title>Lada Largus — пространство для вашей жизни</title>
+
+  <style>
+    :root {
+      --red: #e31e24;
+      --red-dark: #bd171c;
+      --graphite: #292b2f;
+      --gray: #666a70;
+      --light: #f4f5f6;
+      --white: #fff;
+      --border: #e2e4e7;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(25, 27, 30, .08);
+      --max-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 82px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--graphite);
+      background: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .section { padding: 82px 0; }
+    .section--gray { background: var(--light); }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--red);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 20px;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+
+    h3 { margin-bottom: 10px; line-height: 1.25; }
+
+    .section-lead {
+      max-width: 720px;
+      margin-bottom: 34px;
+      color: var(--gray);
+      font-size: 1.05rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border: 2px solid var(--red);
+      border-radius: 9px;
+      background: var(--red);
+      color: var(--white);
+      font-weight: 800;
+      text-align: center;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: var(--red-dark);
+      background: var(--red-dark);
+    }
+
+    .button--outline {
+      border-color: rgba(255,255,255,.8);
+      background: transparent;
+      color: var(--white);
+    }
+
+    .button--outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,.12);
+    }
+
+    .button--dark-outline {
+      border-color: var(--graphite);
+      background: transparent;
+      color: var(--graphite);
+    }
+
+    .button--dark-outline:hover {
+      border-color: var(--graphite);
+      background: var(--graphite);
+      color: var(--white);
+    }
+
+    /* Шапка */
+    .header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+    }
+
+    .header__inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: .03em;
+    }
+
+    .logo__mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 1.2rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #505258;
+      font-size: .88rem;
+    }
+
+    .nav a:hover, .header__phone:hover { color: var(--red); }
+
+    .nav__external {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .header__phone {
+      flex: 0 0 auto;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--graphite);
+      font-size: 1.4rem;
+    }
+
+    /* Фотографии и заглушки */
+    .photo {
+      position: relative;
+      min-height: 220px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(31,33,37,.05), rgba(31,33,37,.5)),
+        linear-gradient(135deg, #92979d, #45494e);
+    }
+
+    .photo__image {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo__placeholder {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0,0,0,.4);
+    }
+
+    .image-credit {
+      position: absolute;
+      z-index: 3;
+      right: 8px;
+      bottom: 8px;
+      max-width: calc(100% - 16px);
+      padding: 5px 8px;
+      border-radius: 5px;
+      background: rgba(0,0,0,.72);
+      color: white;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .image-credit a {
+      color: white;
+      text-decoration: underline;
+    }
+
+    /* Первый экран */
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 650px;
+      align-items: center;
+      overflow: hidden;
+      background: var(--graphite);
+      color: var(--white);
+    }
+
+    .hero__photo {
+      position: absolute;
+      inset: 0;
+      min-height: 100%;
+      border-radius: 0;
+      background:
+        linear-gradient(90deg, rgba(18,20,23,.88), rgba(18,20,23,.58) 55%, rgba(18,20,23,.18)),
+        linear-gradient(135deg, #585d63, #25272b);
+    }
+
+    .hero__photo .photo__image { opacity: .88; }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-block: 85px;
+    }
+
+    .hero__text {
+      max-width: 650px;
+      color: rgba(255,255,255,.87);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .hero__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 30px 0 18px;
+    }
+
+    .hero__note {
+      margin-bottom: 0;
+      color: rgba(255,255,255,.72);
+      font-size: .9rem;
+    }
+
+    /* Преимущества */
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .benefit__icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 18px;
+      place-items: center;
+      border-radius: 14px;
+      background: #fff0f0;
+      color: var(--red);
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .card p { margin-bottom: 0; color: var(--gray); font-size: .95rem; }
+
+    /* Галерея */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .gallery .photo { min-height: 330px; }
+
+    /* Модификации */
+    .versions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .version-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .version-card .photo { min-height: 245px; border-radius: 0; }
+    .version-card__body { padding: 23px; }
+
+    .version-card__body p {
+      min-height: 84px;
+      color: var(--gray);
+    }
+
+    .text-link { color: var(--red); font-weight: 800; }
+    .text-link:hover { color: var(--red-dark); }
+
+    /* Характеристики */
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .spec {
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--white);
+    }
+
+    .spec__label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gray);
+      font-size: .9rem;
+    }
+
+    .spec__value {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .small-note { margin: 16px 0 0; color: var(--gray); font-size: .86rem; }
+
+    /* Комфорт */
+    .comfort {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 46px;
+    }
+
+    .comfort .photo { min-height: 420px; }
+
+    .comfort__list {
+      display: grid;
+      gap: 13px;
+      margin: 24px 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .comfort__list li { display: flex; align-items: flex-start; gap: 12px; }
+
+    .check {
+      display: grid;
+      flex: 0 0 25px;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff0f0;
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    /* Блок для бизнеса */
+    .business {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      padding: 38px;
+      border-radius: 24px;
+      background: var(--graphite);
+      color: var(--white);
+    }
+
+    .business p:not(.eyebrow) { color: rgba(255,255,255,.78); }
+    .business .photo { min-height: 370px; }
+
+    /* Отзывы */
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .review { display: flex; min-height: 230px; flex-direction: column; }
+
+    .review__quote {
+      margin-bottom: 22px;
+      color: #4e5156;
+      font-size: 1rem;
+    }
+
+    .review__author { margin-top: auto; font-weight: 900; }
+    .review__role { color: var(--gray); font-size: .88rem; }
+
+    .notice {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--red);
+      background: var(--white);
+      color: var(--gray);
+      font-size: .9rem;
+    }
+
+    /* Форма и контакты */
+    .contact {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: start;
+      gap: 44px;
+    }
+
+    .form {
+      display: grid;
+      gap: 14px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .form label { display: grid; gap: 7px; font-size: .92rem; font-weight: 800; }
+
+    .form input {
+      width: 100%;
+      min-height: 50px;
+      padding: 0 14px;
+      border: 1px solid #d5d7da;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .form input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(227,30,36,.12);
+    }
+
+    .form__consent { color: var(--gray); font-size: .82rem; }
+
+    .form__message {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 8px;
+      background: #fff0f0;
+      color: #6f181b;
+      font-size: .92rem;
+    }
+
+    .form__message.is-visible { display: block; }
+
+    .contacts { padding-top: 8px; }
+    .contacts__item { margin: 17px 0; color: var(--gray); }
+
+    .contacts__item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--graphite);
+    }
+
+    /* Подвал */
+    .footer {
+      padding: 23px 0;
+      border-top: 1px solid var(--border);
+      color: var(--gray);
+      font-size: .86rem;
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 22px;
+    }
+
+    .footer__author { color: var(--graphite); font-weight: 800; }
+
+    .footer a:hover { color: var(--red); }
+
+    @media (max-width: 1050px) {
+      .nav { gap: 12px; font-size: .82rem; }
+      .header__phone { display: none; }
+    }
+
+    @media (max-width: 850px) {
+      .benefits, .specs { grid-template-columns: repeat(2, 1fr); }
+      .versions, .reviews { grid-template-columns: repeat(2, 1fr); }
+      .business { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .container { width: min(100% - 30px, var(--max-width)); }
+      .section { padding: 60px 0; }
+      .header__inner { min-height: 64px; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+
+      .nav {
+        position: fixed;
+        inset: 64px 0 auto;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 20px 20px;
+        border-bottom: 1px solid var(--border);
+        background: var(--white);
+        box-shadow: 0 12px 20px rgba(0,0,0,.08);
+        font-size: 1rem;
+      }
+
+      .nav.is-open { display: flex; }
+      .nav a { padding: 13px 4px; border-bottom: 1px solid var(--border); }
+
+      .hero { min-height: 610px; }
+
+      .hero__photo {
+        background:
+          linear-gradient(90deg, rgba(18,20,23,.86), rgba(18,20,23,.55)),
+          linear-gradient(135deg, #585d63, #25272b);
+      }
+
+      .hero__content { padding-block: 65px; }
+      .hero__buttons { align-items: stretch; flex-direction: column; }
+
+      .benefits, .versions, .specs, .reviews,
+      .gallery, .comfort, .contact { grid-template-columns: 1fr; }
+
+      .gallery .photo { min-height: 270px; }
+      .comfort { gap: 25px; }
+      .comfort .photo { min-height: 300px; }
+      .business { padding: 25px; }
+      .business .photo { min-height: 270px; }
+      .version-card__body p { min-height: 0; }
+      .footer__inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="Lada Largus — на главную">
+        <span class="logo__mark" aria-hidden="true">L</span>
+        <span>LADA LARGUS</span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#benefits">Преимущества</a>
+        <a href="#gallery">Фото</a>
+        <a href="#versions">Версии</a>
+        <a href="#comfort">Комфорт</a>
+        <a href="#business">Для бизнеса</a>
+        <a href="#contacts">Контакты</a>
+        <a class="nav__external"
+           href="https://www.lada.ru/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Официальный сайт LADA ↗
+        </a>
+      </nav>
+
+      <a class="header__phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
+
+      <button class="menu-toggle" type="button"
+              aria-label="Открыть меню"
+              aria-expanded="false"
+              aria-controls="main-nav">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Первый экран -->
+    <section class="hero" id="top">
+      <div class="photo hero__photo">
+        <img class="photo__image internet-image"
+             data-query="Lada Largus"
+             alt="Lada Largus на дороге">
+        <span class="photo__placeholder">Загружаем фото Lada Largus…</span>
+      </div>
+
+      <div class="container hero__content">
+        <p class="eyebrow">Для семьи, дачи и работы</p>
+        <h1>Lada Largus — пространство для вашей жизни</h1>
+        <p class="hero__text">
+          Вместительный салон и практичный багажник для семейных поездок,
+          загородных дел и рабочих задач.
+        </p>
+
+        <div class="hero__buttons">
+          <a class="button" href="#application">Записаться на тест-драйв</a>
+          <a class="button button--outline" href="#versions">Узнать о версиях</a>
+          <a class="button button--outline"
+             href="https://www.lada.ru/"
+             target="_blank"
+             rel="noopener noreferrer">
+            Сайт LADA ↗
+          </a>
+        </div>
+
+        <p class="hero__note">
+          Расскажем о доступных комплектациях, цене и вариантах кредита.
+        </p>
+      </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="section" id="benefits">
+      <div class="container">
+        <p class="eyebrow">Практичность каждый день</p>
+        <h2>Один автомобиль — много задач</h2>
+        <p class="section-lead">
+          Для поездок с семьёй, загородных маршрутов и рабочих перевозок.
+          Выберите версию под свои планы.
+        </p>
+
+        <div class="benefits">
+          <article class="card">
+            <div class="benefit__icon" aria-hidden="true">▣</div>
+            <h3>Вместительный багажник</h3>
+            <p>В фургоне объём грузового пространства — до 2350 л. Параметры зависят от версии.</p>
+          </article>
+
+          <article class="card">
+            <div class="benefit__icon" aria-hidden="true">♙</div>
+            <h3>Места для пассажиров</h3>
+            <p>Универсал может быть доступен в вариантах на 5 или 7 мест — уточните комплектацию.</p>
+          </article>
+
+          <article class="card">
+            <div class="benefit__icon" aria-hidden="true">✓</div>
+            <h3>Практичное обслуживание</h3>
+            <p>Уточните у дилера условия обслуживания и доступность запчастей для выбранной версии.</p>
+          </article>
+
+          <article class="card">
+            <div class="benefit__icon" aria-hidden="true">↗</div>
+            <h3>Для рабочих задач</h3>
+            <p>Фургон подходит для перевозки товаров, инструмента и оборудования.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="section section--gray" id="gallery">
+      <div class="container">
+        <p class="eyebrow">Посмотрите поближе</p>
+        <h2>Для поездок и больших планов</h2>
+        <p class="section-lead">
+          Вместительный багажник пригодится в дороге, на даче и в повседневных делах.
+        </p>
+
+        <div class="gallery">
+          <div class="photo">
+            <img class="photo__image internet-image"
+                 data-query="Lada Largus interior"
+                 alt="Салон или багажное пространство автомобиля Lada Largus">
+            <span class="photo__placeholder">Загружаем фото салона или багажника…</span>
+          </div>
+
+          <div class="photo">
+            <img class="photo__image internet-image"
+                 data-query="Lada Largus Cross"
+                 alt="Lada Largus на природе">
+            <span class="photo__placeholder">Загружаем фото Lada Largus на природе…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Модификации -->
+    <section class="section" id="versions">
+      <div class="container">
+        <p class="eyebrow">Выберите свою версию</p>
+        <h2>Largus под ваши задачи</h2>
+        <p class="section-lead">
+          Доступность конкретных модификаций и комплектаций уточняйте у дилера.
+        </p>
+
+        <div class="versions">
+          <article class="version-card">
+            <div class="photo">
+              <img class="photo__image internet-image"
+                   data-query="Lada Largus"
+                   alt="Универсал Lada Largus">
+              <span class="photo__placeholder">Загружаем фото универсала…</span>
+            </div>
+            <div class="version-card__body">
+              <h3>Универсал</h3>
+              <p>Для семейных поездок, города и дачи. Конфигурация салона на 5 или 7 мест зависит от версии.</p>
+              <a class="text-link" href="#application">Уточнить комплектацию →</a>
+            </div>
+          </article>
+
+          <article class="version-card">
+            <div class="photo">
+              <img class="photo__image internet-image"
+                   data-query="Lada Largus Cross"
+                   alt="Кросс-версия Lada Largus">
+              <span class="photo__placeholder">Загружаем фото кросс-версии…</span>
+            </div>
+            <div class="version-card__body">
+              <h3>Кросс-версия</h3>
+              <p>Увеличенный клиренс и пластиковый обвес — особенности версии для активных маршрутов.</p>
+              <a class="text-link" href="#application">Уточнить комплектацию →</a>
+            </div>
+          </article>
+
+          <article class="version-card">
+            <div class="photo">
+              <img class="photo__image internet-image"
+                   data-query="Lada Largus van"
+                   alt="Фургон Lada Largus">
+              <span class="photo__placeholder">Загружаем фото фургона…</span>
+            </div>
+            <div class="version-card__body">
+              <h3>Фургон</h3>
+              <p>Практичный вариант для доставки и перевозки оборудования. Параметры грузового отсека уточняйте у дилера.</p>
+              <a class="text-link" href="#application">Уточнить комплектацию →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Технические характеристики -->
+    <section class="section section--gray" id="specs">
+      <div class="container">
+        <p class="eyebrow">Коротко о главном</p>
+        <h2>Основные характеристики</h2>
+        <p class="section-lead">
+          Данные для ознакомления: характеристики различаются в зависимости от года выпуска и комплектации.
+        </p>
+
+        <div class="specs">
+          <div class="spec">
+            <span class="spec__label">Двигатель</span>
+            <span class="spec__value">1,6 л</span>
+            <span>8 или 16 клапанов</span>
+          </div>
+
+          <div class="spec">
+            <span class="spec__label">Коробка передач</span>
+            <span class="spec__value">МКПП</span>
+            <span>Механическая</span>
+          </div>
+
+          <div class="spec">
+            <span class="spec__label">Клиренс</span>
+            <span class="spec__value">Около 170 мм</span>
+            <span>Уточните для версии</span>
+          </div>
+
+          <div class="spec">
+            <span class="spec__label">Объём фургона</span>
+            <span class="spec__value">До 2350 л</span>
+            <span>Зависит от модификации</span>
+          </div>
+        </div>
+
+        <p class="small-note">
+          Перед покупкой сверьте характеристики выбранного автомобиля с информацией дилера.
+        </p>
+
+        <p style="margin-top:22px">
+          <a class="button button--dark-outline"
+             href="https://www.lada.ru/"
+             target="_blank"
+             rel="noopener noreferrer">
+            Проверить информацию на сайте LADA ↗
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Интерьер и комфорт -->
+    <section class="section" id="comfort">
+      <div class="container comfort">
+        <div>
+          <p class="eyebrow">Комфорт в дороге</p>
+          <h2>Продуманный салон для повседневных поездок</h2>
+          <p class="section-lead">
+            Практичный интерьер рассчитан на поездки по городу и за его пределами.
+            Доступное оснащение зависит от комплектации.
+          </p>
+
+          <ul class="comfort__list">
+            <li><span class="check" aria-hidden="true">✓</span><span>Эргономичное расположение органов управления.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Мультимедийная система — в зависимости от комплектации.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Кондиционер и подогрев сидений могут быть доступны в отдельных версиях.</span></li>
+          </ul>
+
+          <a class="button" href="#application">Оцените комфорт лично</a>
+        </div>
+
+        <div class="photo">
+          <img class="photo__image internet-image"
+               data-query="Lada Largus interior"
+               alt="Интерьер и салон Lada Largus">
+          <span class="photo__placeholder">Загружаем фото салона…</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Для бизнеса -->
+    <section class="section" id="business">
+      <div class="container">
+        <div class="business">
+          <div>
+            <p class="eyebrow">Для малого бизнеса</p>
+            <h2>Largus для рабочих маршрутов</h2>
+            <p>
+              Фургон можно использовать для доставки, выездных услуг и перевозки оборудования.
+              Вместительное грузовое пространство помогает организовать ежедневные задачи.
+            </p>
+            <p>
+              Узнайте у дилера о комплектациях, обслуживании и доступных вариантах финансирования.
+              Окупаемость зависит от задач бизнеса и условий эксплуатации.
+            </p>
+            <a class="button" href="#application">Получить консультацию</a>
+          </div>
+
+          <div class="photo">
+            <img class="photo__image internet-image"
+                 data-query="Lada Largus van"
+                 alt="Фургон Lada Largus для рабочих перевозок">
+            <span class="photo__placeholder">Загружаем фото фургона для бизнеса…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="section section--gray" id="reviews">
+      <div class="container">
+        <p class="eyebrow">Впечатления владельцев</p>
+        <h2>Для разных маршрутов и задач</h2>
+
+        <div class="reviews">
+          <article class="card review">
+            <p class="review__quote">
+              «Ездим за город и по делам. Удобно, что можно взять с собой пассажиров
+              и всё необходимое для поездки».
+            </p>
+            <div class="review__author">Пример отзыва</div>
+            <div class="review__role">Владелец семьи</div>
+          </article>
+
+          <article class="card review">
+            <p class="review__quote">
+              «Используем машину для рабочих выездов. Удобно, когда инструмент
+              и материалы можно разместить в одном автомобиле».
+            </p>
+            <div class="review__author">Пример отзыва</div>
+            <div class="review__role">Владелец бизнеса</div>
+          </article>
+
+          <article class="card review">
+            <p class="review__quote">
+              «По выходным загружаем рассаду, инструменты и покупки.
+              Вместительность для нас — большой плюс».
+            </p>
+            <div class="review__author">Пример отзыва</div>
+            <div class="review__role">Дачник</div>
+          </article>
+        </div>
+
+        <p class="notice">
+          Отзывы выше — демонстрационные тексты. Перед публикацией замените их на реальные отзывы с разрешения авторов.
+        </p>
+      </div>
+    </section>
+
+    <!-- Форма и контакты -->
+    <section class="section" id="application">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Следующий шаг</p>
+          <h2>Запишитесь на тест-драйв</h2>
+          <p class="section-lead">
+            Оставьте имя и телефон. Дилер поможет выбрать версию и расскажет о комплектации,
+            доступной цене и выгодном кредите.
+          </p>
+
+          <form class="form" id="lead-form">
+            <label for="name">Ваше имя</label>
+            <input id="name" name="name" type="text"
+                   placeholder="Например, Алексей"
+                   autocomplete="name" minlength="2" required>
+
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel"
+                   placeholder="+7 (___) ___-__-__"
+                   autocomplete="tel" inputmode="tel" required>
+
+            <button class="button" type="submit">Оставить заявку</button>
+
+            <div class="form__message" id="form-message" role="status" aria-live="polite"></div>
+
+            <p class="form__consent">
+              Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+              Перед публикацией добавьте ссылку на политику конфиденциальности.
+            </p>
+          </form>
+        </div>
+
+        <aside class="contacts" id="contacts">
+          <h3>Контакты автосалона</h3>
+
+          <div class="contacts__item">
+            <strong>Название дилера</strong>
+            [Название автосалона]
+          </div>
+
+          <div class="contacts__item">
+            <strong>Адрес</strong>
+            [Адрес автосалона]
+          </div>
+
+          <div class="contacts__item">
+            <strong>Телефон</strong>
+            <a href="tel:+70000000000">[Номер телефона]</a>
+          </div>
+
+          <div class="contacts__item">
+            <strong>Режим работы</strong>
+            [Дни и часы работы]
+          </div>
+
+          <p>
+            <a href="https://www.lada.ru/"
+               target="_blank"
+               rel="noopener noreferrer">
+              Перейти на официальный сайт LADA ↗
+            </a>
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="current-year"></span> [Название автосалона]</span>
+
+      <a href="https://www.lada.ru/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Официальный сайт LADA ↗
+      </a>
+
+      <span>Характеристики и комплектации уточняйте у дилера.</span>
+      <span class="footer__author">Сайт сделал Пономаренко Роман, ДМЕ-261</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+
+    // Преобразует метаданные изображения в обычный текст.
+    function toPlainText(value) {
+      if (!value) return "";
+      const element = document.createElement("div");
+      element.innerHTML = value;
+      return (element.textContent || element.innerText || "").trim();
+    }
+
+    // Добавляет подпись со ссылкой на исходный файл и сведениями о лицензии.
+    function addImageCredit(photo, imageInfo) {
+      const previousCredit = photo.querySelector(".image-credit");
+      if (previousCredit) previousCredit.remove();
+
+      const metadata = imageInfo.extmetadata || {};
+      const author = toPlainText(metadata.Artist?.value);
+      const license = toPlainText(metadata.LicenseShortName?.value);
+
+      const credit = document.createElement("div");
+      credit.className = "image-credit";
+
+      const parts = [];
+      if (author) parts.push(`Автор: ${author}`);
+      if (license) parts.push(`Лицензия: ${license}`);
+
+      if (parts.length) {
+        const details = document.createElement("span");
+        details.textContent = parts.join(" · ") + " · ";
+        credit.appendChild(details);
+      }
+
+      if (imageInfo.descriptionurl) {
+        const sourceLink = document.createElement("a");
+        sourceLink.href = imageInfo.descriptionurl;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        sourceLink.textContent = "Источник";
+        credit.appendChild(sourceLink);
+      }
+
+      photo.appendChild(credit);
+    }
+
+    // Ищет изображения в Wikimedia Commons.
+    async function searchCommons(searchText) {
+      const params = new URLSearchParams({
+        action: "query",
+        generator: "search",
+        gsrsearch: searchText,
+        gsrnamespace: "6",
+        gsrlimit: "10",
+        prop: "imageinfo",
+        iiprop: "url|extmetadata",
+        iiurlwidth: "1200",
+        format: "json",
+        origin: "*"
+      });
+
+      const response = await fetch(
+        `https://commons.wikimedia.org/w/api.php?${params}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Не удалось подключиться к фотобанку");
+      }
+
+      const data = await response.json();
+
+      return Object.values(data.query?.pages || {})
+        .filter(page => page.imageinfo?.[0]?.thumburl)
+        .sort((a, b) => (a.index ?? 999) - (b.index ?? 999));
+    }
+
+    async function loadInternetImage(image) {
+      const photo = image.closest(".photo");
+      const placeholder = photo?.querySelector(".photo__placeholder");
+      const query = image.dataset.query;
+
+      if (!photo || !query) return;
+
+      try {
+        const results = await searchCommons(query);
+
+        if (!results.length) {
+          throw new Error("По этому запросу изображения не найдены");
+        }
+
+        // Перебираем найденные изображения, пока одно не загрузится.
+        for (const page of results) {
+          const imageInfo = page.imageinfo[0];
+          const imageUrl = imageInfo.thumburl || imageInfo.url;
+
+          const loaded = await new Promise(resolve => {
+            image.onload = () => resolve(true);
+            image.onerror = () => resolve(false);
+            image.src = imageUrl;
+          });
+
+          if (loaded) {
+            image.style.display = "block";
+            if (placeholder) placeholder.style.display = "none";
+            addImageCredit(photo, imageInfo);
+            return;
+          }
+        }
+
+        throw new Error("Найденные изображения не удалось загрузить");
+      } catch (error) {
+        console.warn(`Не удалось загрузить фото по запросу «${query}»:`, error);
+
+        if (placeholder) {
+          placeholder.style.display = "grid";
+          placeholder.textContent =
+            "Фото не найдено. Проверьте подключение к интернету или попробуйте позже.";
+        }
+      }
+    }
+
+    document.querySelectorAll(".internet-image").forEach(loadInternetImage);
+
+    // Мобильное меню.
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.getElementById("main-nav");
+
+    if (menuButton && navigation) {
+      menuButton.addEventListener("click", () => {
+        const isOpen = navigation.classList.toggle("is-open");
+
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute(
+          "aria-label",
+          isOpen ? "Закрыть меню" : "Открыть меню"
+        );
+        menuButton.textContent = isOpen ? "×" : "☰";
+        document.body.classList.toggle("menu-open", isOpen);
+      });
+
+      navigation.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          navigation.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Открыть меню");
+          menuButton.textContent = "☰";
+          document.body.classList.remove("menu-open");
+        });
+      });
+    }
+
+    // Демо-проверка формы. Данные не отправляются дилеру.
+    const form = document.getElementById("lead-form");
+    const message = document.getElementById("form-message");
+
+    if (form && message) {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const name = form.elements.name.value.trim();
+        const phone = form.elements.phone.value.trim();
+        const phoneDigits = phone.replace(/\D/g, "");
+
+        message.classList.add("is-visible");
+
+        if (name.length < 2) {
+          message.textContent = "Введите имя — не менее двух символов.";
+          form.elements.name.focus();
+          return;
+        }
+
+        if (phoneDigits.length < 10) {
+          message.textContent = "Проверьте номер телефона: укажите не менее 10 цифр.";
+          form.elements.phone.focus();
+          return;
+        }
+
+        message.textContent =
+          "Данные заполнены. Форма пока работает в демонстрационном режиме и не отправляет заявку дилеру.";
+        form.reset();
+      });
+    }
+  </script>
+</body>
+</html>
